@@ -2,49 +2,111 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WorkTrack — Control de Asistencia</title>
   <link rel="stylesheet" href="style.css">
   <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
-  <h1>WorkTrack — Control de Asistencia</h1>
+  <div class="container">
+    <header>
+      <h1>WorkTrack</h1>
+      <p class="subtitle">Sistema de Control de Asistencia</p>
+      <div id="connectionStatus" class="status-indicator">
+        <span class="status-dot"></span>
+        <span id="statusText">Conectando...</span>
+      </div>
+    </header>
 
-  <section class="registro">
-    <h2>Registrar Entrada / Salida</h2>
-    <input type="text" id="employeeId" placeholder="ID Empleado">
-    <input type="text" id="name" placeholder="Nombre">
-    <input type="time" id="time">
-    <button id="checkinBtn">Check-in</button>
-    <button id="checkoutBtn">Check-out</button>
-    <div id="msg"></div>
-  </section>
+    <!-- Sistema de Alertas -->
+    <div id="alertsContainer" class="alerts-container"></div>
 
-  <section class="consulta">
-    <h2>Consultar Asistencia</h2>
-    <label>Desde: <input type="date" id="startDate"></label>
-    <label>Hasta: <input type="date" id="endDate"></label>
-    <button id="loadBtn">Cargar Registros</button>
-  </section>
+    <!-- Sección de Registro -->
+    <section class="card registro">
+      <h2>Registrar Entrada / Salida</h2>
+      <form id="attendanceForm" class="form-group">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="employeeId">ID Empleado *</label>
+            <input type="text" id="employeeId" placeholder="Ej: EMP001" required>
+          </div>
+          <div class="form-field">
+            <label for="name">Nombre Completo *</label>
+            <input type="text" id="name" placeholder="Ej: Juan Pérez" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="date">Fecha</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-field">
+            <label for="time">Hora</label>
+            <input type="time" id="time" required>
+          </div>
+        </div>
+        <div class="button-group">
+          <button type="button" id="checkinBtn" class="btn btn-primary">
+            Registrar Entrada
+          </button>
+          <button type="button" id="checkoutBtn" class="btn btn-secondary">
+            Registrar Salida
+          </button>
+        </div>
+        <div id="msg" class="message"></div>
+      </form>
+    </section>
 
-  <section class="tabla">
-    <h2>Asistencia</h2>
-    <table border="1">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Empleado</th>
-          <th>Nombre</th>
-          <th>Fecha</th>
-          <th>Entrada</th>
-          <th>Salida</th>
-          <th>Estado</th>
-        </tr>
-      </thead>
-      <tbody id="attendanceTable">
-        <!-- Registros se cargan aquí -->
-      </tbody>
-    </table>
-  </section>
+    <!-- Sección de Consulta -->
+    <section class="card consulta">
+      <h2>Consultar Asistencia</h2>
+      <div class="form-group">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="startDate">Desde</label>
+            <input type="date" id="startDate">
+          </div>
+          <div class="form-field">
+            <label for="endDate">Hasta</label>
+            <input type="date" id="endDate">
+          </div>
+          <div class="form-field">
+            <label>&nbsp;</label>
+            <button id="loadBtn" class="btn btn-info">🔍 Buscar</button>
+            <button id="loadAllBtn" class="btn btn-outline">📋 Ver Todos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Tabla -->
+    <section class="card tabla">
+      <div class="table-header">
+        <h2>Registros de Asistencia</h2>
+        <div id="recordsCount" class="records-count">0 registros</div>
+      </div>
+      <div class="table-wrapper">
+        <table id="attendanceTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ID Empleado</th>
+              <th>Nombre</th>
+              <th>Fecha</th>
+              <th>Hora Entrada</th>
+              <th>Hora Salida</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody">
+            <tr class="empty-row">
+              <td colspan="7">No hay registros disponibles</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 
   <script src="app.js"></script>
 </body>
